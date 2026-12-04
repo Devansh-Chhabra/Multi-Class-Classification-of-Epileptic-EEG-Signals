@@ -3,7 +3,7 @@
 Stage 1 is a binary **gatekeeper CNN** (background vs. seizure, ResNet-18d on STFT images).
 Stage 2 is a multi-class **Mix-ViT** (ResNetV2-50 + part grouping + ViT blocks, R50+ViT-B/16 ImageNet-21k weights) that
 classifies the 8 TUSZ seizure types (`fnsz gnsz spsz cpsz absz tnsz tcsz mysz`) on 2 s windows of a 20-channel bipolar
-montage, rendered as STFT / CWT / GASF regional images.
+montage, rendered as STFT, CWT & GASF regional images.
 
 ## Project structure
 
@@ -39,15 +39,9 @@ capstone/
 │   ├── cv_patientwise_mysz.py         5-fold CV, myoclonic patients forced into training
 │   ├── cv_patientwise_rare_classes.py 5-fold CV, spsz + mysz + tnsz patients forced into training
 │   └── kfold_pooled.py                10-fold CV on pooled train + dev + eval
-├── checkpoints/                       model weights (not tracked)
-├── results/                           metrics, predictions, operating points (not tracked)
-├── data/                              raw/ and processed/ (not tracked)
 ├── requirements.txt
 └── README.md
 ```
-
-Dependencies only point downwards (`config` <- `preprocessing`/`models` <- `training`/`evaluation` <- `calibration` ...), there
-are no circular imports. Every task file can be run on its own with `python -m <package>.<module>` from the project root.
 
 ## Data layout (set `SEIZURE_DATA_ROOT` to move it)
 
