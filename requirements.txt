@@ -1,0 +1,11 @@
+torch>=2.1
+timm
+mne
+PyWavelets
+opencv-python
+scikit-learn
+scipy
+pandas
+numpy
+matplotlib
+tabulate
